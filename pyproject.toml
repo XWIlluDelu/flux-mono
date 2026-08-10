@@ -1,0 +1,15 @@
+[project]
+name = "flux-mono-tools"
+version = "0.0.0"
+description = "Pinned local build and verification environment for Flux Mono SC"
+requires-python = ">=3.11"
+dependencies = [
+  "brotli==1.2.0",
+  "fonttools==4.63.0",
+  "freetype-py==2.5.1",
+  "pillow==12.3.0",
+  "uharfbuzz==0.55.0",
+]
+
+[tool.uv]
+package = false

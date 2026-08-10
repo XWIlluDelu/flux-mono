@@ -1,0 +1,40 @@
+{
+  "ibm_plex_mono_regular": {
+    "archive": "upstream/ibm-plex-mono-2.5.0.tgz",
+    "archive_bytes": 3125106,
+    "archive_integrity": "sha512-STBJIPxPomOYPmBMO7z5TKPJUotAF9u3gAUumTqVgwgrAO+K4FRNh0MlhsoJjKhJKsMbBJR10/bk4inkj/wc1w==",
+    "archive_sha256": "55b5ffcfcd5e9db36ef2070b2b07a573434ca02c6f3be2b921c0b88fff29acad",
+    "font": "upstream/mono/package/fonts/complete/woff2/IBMPlexMono-Regular.woff2",
+    "font_bytes": 49248,
+    "font_sha256": "ba204497f16b6d334cee9d1e963a831b73e3a56e1d6300a8489d18df7214b350",
+    "gitHead": "2f9ba1b25957d958db71a849e85d72e3ecfb845a",
+    "license": "OFL-1.1",
+    "package": "@ibm/plex-mono",
+    "version": "2.5.0"
+  },
+  "ibm_plex_sans_sc_regular": {
+    "archive": "upstream/ibm-plex-sans-sc-1.1.0.tgz",
+    "archive_bytes": 119629987,
+    "archive_integrity": "sha512-IkhORwgw/CrsUss7uW9Rj6KKSsGQoIyIaNWjjju/7sV7SYS3yk0c/DgZN/leIG3Co5lN/X4Or/sQaL+SdvmSIg==",
+    "archive_sha256": "4805ae31af4b1dc68d80fd619de202b69cf1f18548a0c3a3e97286148a349131",
+    "font": "upstream/sans-sc/package/fonts/complete/woff2/hinted/IBMPlexSansSC-Regular.woff2",
+    "font_bytes": 3813972,
+    "font_sha256": "dc51399ce38f7200806df891476d7216a81c8aede47284e421a54413608c407c",
+    "gitHead": "222657a016f31e6d913ede88520de7dec84dc81b",
+    "license": "OFL-1.1",
+    "package": "@ibm/plex-sans-sc",
+    "postinstall_present_but_not_executed": true,
+    "version": "1.1.0"
+  },
+  "references": {
+    "maple_mono_cn_7_9": {
+      "archive_bytes": 140216987,
+      "archive_sha256": "d41cb72721e99cfe4fbd1a7b0f182a013457de46aa612018f924dd024699d3b9",
+      "release": "https://github.com/subframe7536/maple-font/releases/tag/v7.9"
+    },
+    "moto_mono_sc_0_800": {
+      "artifact_sha256": "fb801c999825e19d23ca2a27ee278f76c3c6266e013aefae063251938342b00b",
+      "commit": "f292e0cc49de731d62f686043f1d2e08976e7f6a"
+    }
+  }
+}

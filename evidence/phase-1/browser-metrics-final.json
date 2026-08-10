@@ -1,0 +1,566 @@
+{
+  "fallback": {
+    "12": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 72.015625,
+        "doubleWidth": 60.015625,
+        "delta": -12
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 72.015625,
+        "doubleWidth": 60.015625,
+        "delta": -12
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 72.015625,
+        "doubleWidth": 60.015625,
+        "delta": -12
+      }
+    ],
+    "14": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 84,
+        "doubleWidth": 70,
+        "delta": -14
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 84,
+        "doubleWidth": 70,
+        "delta": -14
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 84,
+        "doubleWidth": 70,
+        "delta": -14
+      }
+    ],
+    "16": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 96.015625,
+        "doubleWidth": 80.015625,
+        "delta": -16
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 96.015625,
+        "doubleWidth": 80.015625,
+        "delta": -16
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 96.015625,
+        "doubleWidth": 80.015625,
+        "delta": -16
+      }
+    ],
+    "20": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 120,
+        "doubleWidth": 100,
+        "delta": -20
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 120,
+        "doubleWidth": 100,
+        "delta": -20
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 120,
+        "doubleWidth": 100,
+        "delta": -20
+      }
+    ]
+  },
+  "a": {
+    "12": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 72.015625,
+        "doubleWidth": 72.015625,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 72.015625,
+        "doubleWidth": 72.015625,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 72.015625,
+        "doubleWidth": 72.015625,
+        "delta": 0
+      }
+    ],
+    "14": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 84,
+        "doubleWidth": 84,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 84,
+        "doubleWidth": 84,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 84,
+        "doubleWidth": 84,
+        "delta": 0
+      }
+    ],
+    "16": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 96.015625,
+        "doubleWidth": 96.015625,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 96.015625,
+        "doubleWidth": 96.015625,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 96.015625,
+        "doubleWidth": 96.015625,
+        "delta": 0
+      }
+    ],
+    "20": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 120,
+        "doubleWidth": 120,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 120,
+        "doubleWidth": 120,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 120,
+        "doubleWidth": 120,
+        "delta": 0
+      }
+    ]
+  },
+  "b": {
+    "12": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 72.015625,
+        "doubleWidth": 72.015625,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 72.015625,
+        "doubleWidth": 72.015625,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 72.015625,
+        "doubleWidth": 72.015625,
+        "delta": 0
+      }
+    ],
+    "14": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 84,
+        "doubleWidth": 84,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 84,
+        "doubleWidth": 84,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 84,
+        "doubleWidth": 84,
+        "delta": 0
+      }
+    ],
+    "16": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 96.015625,
+        "doubleWidth": 96.015625,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 96.015625,
+        "doubleWidth": 96.015625,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 96.015625,
+        "doubleWidth": 96.015625,
+        "delta": 0
+      }
+    ],
+    "20": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 120,
+        "doubleWidth": 120,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 120,
+        "doubleWidth": 120,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 120,
+        "doubleWidth": 120,
+        "delta": 0
+      }
+    ]
+  },
+  "c": {
+    "12": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 72.015625,
+        "doubleWidth": 72.015625,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 72.015625,
+        "doubleWidth": 72.015625,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 72.015625,
+        "doubleWidth": 72.015625,
+        "delta": 0
+      }
+    ],
+    "14": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 84,
+        "doubleWidth": 84,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 84,
+        "doubleWidth": 84,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 84,
+        "doubleWidth": 84,
+        "delta": 0
+      }
+    ],
+    "16": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 96.015625,
+        "doubleWidth": 96.015625,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 96.015625,
+        "doubleWidth": 96.015625,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 96.015625,
+        "doubleWidth": 96.015625,
+        "delta": 0
+      }
+    ],
+    "20": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 120,
+        "doubleWidth": 120,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 120,
+        "doubleWidth": 120,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 120,
+        "doubleWidth": 120,
+        "delta": 0
+      }
+    ]
+  },
+  "moto": {
+    "12": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 60.015625,
+        "doubleWidth": 60.015625,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 60.015625,
+        "doubleWidth": 60.015625,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 60.015625,
+        "doubleWidth": 60.015625,
+        "delta": 0
+      }
+    ],
+    "14": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 70,
+        "doubleWidth": 70,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 70,
+        "doubleWidth": 70,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 70,
+        "doubleWidth": 70,
+        "delta": 0
+      }
+    ],
+    "16": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 80.015625,
+        "doubleWidth": 80.015625,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 80.015625,
+        "doubleWidth": 80.015625,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 80.015625,
+        "doubleWidth": 80.015625,
+        "delta": 0
+      }
+    ],
+    "20": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 100,
+        "doubleWidth": 100,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 100,
+        "doubleWidth": 100,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 100,
+        "doubleWidth": 100,
+        "delta": 0
+      }
+    ]
+  },
+  "maple": {
+    "12": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 72.015625,
+        "doubleWidth": 72.015625,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 72.015625,
+        "doubleWidth": 72.015625,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 72.015625,
+        "doubleWidth": 72.015625,
+        "delta": 0
+      }
+    ],
+    "14": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 84,
+        "doubleWidth": 84,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 84,
+        "doubleWidth": 84,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 84,
+        "doubleWidth": 84,
+        "delta": 0
+      }
+    ],
+    "16": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 96.015625,
+        "doubleWidth": 96.015625,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 96.015625,
+        "doubleWidth": 96.015625,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 96.015625,
+        "doubleWidth": 96.015625,
+        "delta": 0
+      }
+    ],
+    "20": [
+      {
+        "single": "0123456789",
+        "double": "网格严格对",
+        "singleWidth": 120,
+        "doubleWidth": 120,
+        "delta": 0
+      },
+      {
+        "single": "ABCDEFGHIJ",
+        "double": "中文字符宽",
+        "singleWidth": 120,
+        "doubleWidth": 120,
+        "delta": 0
+      },
+      {
+        "single": "..........",
+        "double": "测试五汉字",
+        "singleWidth": 120,
+        "doubleWidth": 120,
+        "delta": 0
+      }
+    ]
+  }
+}

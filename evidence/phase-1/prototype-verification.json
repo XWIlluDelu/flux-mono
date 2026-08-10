@@ -1,0 +1,59 @@
+{
+  "artifact": {
+    "ttf": {
+      "bytes": 7938724,
+      "sha256": "4f1a81c538d113b8b1c9ef1e08b5d080d05aff67090079a1093d8b70bfece351"
+    },
+    "woff2": {
+      "bytes": 3727632,
+      "sha256": "bd9a62bc1946fdea7bcc9f7dfb4995ed858e50857909e4fdff3956a6e25b0a20"
+    }
+  },
+  "cmap_uvs": {
+    "output_entries": 0,
+    "source_entries": 0
+  },
+  "prototype_limitations": {
+    "hinting": "removed",
+    "publication": "forbidden",
+    "sans_layout_tables_merged": false
+  },
+  "provenance_checks": {
+    "mono_owned_outlines_preserved": 1043,
+    "mono_width_adjustments": [
+      "U+000D",
+      "U+00AD",
+      "U+274C",
+      "U+3000",
+      "U+F6D7",
+      "U+F6D8"
+    ],
+    "sans_alternate_codepoint_uses": {
+      "hwid": 6
+    },
+    "sans_original_glyphs_split_across_widths": 102,
+    "sans_standard_cjk_geometry_checked": 28402,
+    "sans_unique_topologies_checked": 28691
+  },
+  "runtime_checks": {
+    "corpus_sequences_per_language": 22,
+    "freetype_codepoints_loaded": 29941,
+    "languages": [
+      "en",
+      "zh-Hans",
+      "zh-Hant",
+      "ja",
+      "ko"
+    ],
+    "whole_visible_cmap_shaped_per_language": 29934
+  },
+  "union": {
+    "glyphs": 29904,
+    "mappings": 29941,
+    "width_counts": {
+      "0": 32,
+      "1200": 28604,
+      "600": 1305
+    }
+  }
+}

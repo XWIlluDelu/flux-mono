@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "ibm-plex-mono-2.5.0",
+      "package": "@ibm/plex-mono",
+      "version": "2.5.0",
+      "license": "OFL-1.1",
+      "gitHead": "2f9ba1b25957d958db71a849e85d72e3ecfb845a",
+      "archiveIntegrity": "sha512-STBJIPxPomOYPmBMO7z5TKPJUotAF9u3gAUumTqVgwgrAO+K4FRNh0MlhsoJjKhJKsMbBJR10/bk4inkj/wc1w==",
+      "archiveSha256": "55b5ffcfcd5e9db36ef2070b2b07a573434ca02c6f3be2b921c0b88fff29acad",
+      "archiveBytes": 3125106,
+      "files": [
+        {
+          "path": "ibm-plex-mono-2.5.0/IBMPlexMono-Regular.woff2",
+          "sha256": "ba204497f16b6d334cee9d1e963a831b73e3a56e1d6300a8489d18df7214b350",
+          "bytes": 49248,
+          "style": "Regular",
+          "weight": 400
+        }
+      ]
+    },
+    {
+      "id": "ibm-plex-sans-sc-1.1.0",
+      "package": "@ibm/plex-sans-sc",
+      "version": "1.1.0",
+      "license": "OFL-1.1",
+      "gitHead": "222657a016f31e6d913ede88520de7dec84dc81b",
+      "archiveIntegrity": "sha512-IkhORwgw/CrsUss7uW9Rj6KKSsGQoIyIaNWjjju/7sV7SYS3yk0c/DgZN/leIG3Co5lN/X4Or/sQaL+SdvmSIg==",
+      "archiveSha256": "4805ae31af4b1dc68d80fd619de202b69cf1f18548a0c3a3e97286148a349131",
+      "archiveBytes": 119629987,
+      "postinstallPresentButNeverExecuted": true,
+      "files": [
+        {
+          "path": "ibm-plex-sans-sc-1.1.0/IBMPlexSansSC-Regular.woff2",
+          "sha256": "dc51399ce38f7200806df891476d7216a81c8aede47284e421a54413608c407c",
+          "bytes": 3813972,
+          "style": "Regular",
+          "weight": 400
+        }
+      ]
+    }
+  ]
+}

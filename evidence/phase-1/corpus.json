@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "purpose": "Frozen Regular prototype evaluator for a 600/1200 Plex-style SC monospace derivative",
+  "sizesPx": [12, 14, 16, 20],
+  "rows": [
+    {
+      "id": "ascii-identity",
+      "label": "ASCII identity",
+      "text": "0O1Il|  rn m w  []{}()  </>  /\\  _-+=  @#$%&"
+    },
+    {
+      "id": "code-typescript",
+      "label": "TypeScript",
+      "text": "const 用户 = await model.run(\"研究\"); // latency <= 42ms"
+    },
+    {
+      "id": "code-python",
+      "label": "Python",
+      "text": "def 计算结果(samples: list[float]) -> 结果: return sum(samples)"
+    },
+    {
+      "id": "path-data",
+      "label": "Paths and data",
+      "text": "src/模型/runner.ts   a1b2c3d  12:48:07  98.25%  ±0.003"
+    },
+    {
+      "id": "cell-equivalence",
+      "label": "Ten single cells / five double cells",
+      "text": "0123456789|网格严格对|ABCDEFGHIJ|中文字符宽"
+    },
+    {
+      "id": "mixed-columns",
+      "label": "Mixed columns",
+      "text": "ID      状态      VALUE     备注\nA-017   运行中    12.500    正常\nB-203   已完成    -0.042    待复核"
+    },
+    {
+      "id": "cjk-punctuation",
+      "label": "SC punctuation",
+      "text": "中文，。！？；：、“双引号”‘单引号’（）【】《》〈〉……——"
+    },
+    {
+      "id": "fullwidth",
+      "label": "Fullwidth forms",
+      "text": "ＡＢＣＤＥ １２３４５ ，．：；！？ （）［］｛｝ ＜＝＞＋－"
+    },
+    {
+      "id": "greek-math",
+      "label": "Greek and math",
+      "text": "αβγδε ζηθικ λμνξο πρστυ φχψω  ∑∫√∞≈≠≤≥±×÷℃℉"
+    },
+    {
+      "id": "enclosed-number-forms",
+      "label": "Ambiguous-width number forms",
+      "text": "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ  ①②③⑩⑴⑵⑶⑽⒈⒉⒊⒑"
+    },
+    {
+      "id": "geometric-symbols",
+      "label": "Geometric and technical symbols",
+      "text": "■□▲△▼▽◆◇◊○●◎◢◣◤◥  ⌒〈"
+    },
+    {
+      "id": "letterlike-compat",
+      "label": "Letterlike compatibility symbols",
+      "text": "℃℉ № ℅ ™ ℡ ℓ Ω ℮ ㏑ ㏒"
+    },
+    {
+      "id": "box-drawing",
+      "label": "Box drawing",
+      "text": "┌────────┬────────┐\n│ result │ 结果值 │\n├────────┼────────┤\n│ 42.000 │ 正常   │\n└────────┴────────┘"
+    },
+    {
+      "id": "combining",
+      "label": "Combining and modifiers",
+      "text": "á ë n̲ x̶  café  Å  ǹ ḿ"
+    },
+    {
+      "id": "component-reachability",
+      "label": "Composite reachability regression",
+      "text": "ǘ ǜ Ǘ Ǜ ǚ ǖ ǹ ḿ"
+    },
+    {
+      "id": "rare-sc",
+      "label": "Rare SC and extensions",
+      "text": "龘齉靐𠔉𠦝𡗗  ⺁⺄⻬  ㈠㊣"
+    }
+  ],
+  "gridAssertions": [
+    ["0123456789", "网格严格对"],
+    ["ABCDEFGHIJ", "中文字符宽"],
+    ["..........", "测试五汉字"]
+  ],
+  "protectedReferences": [
+    "IBM Plex Mono 2.5.0 plus IBM Plex Sans SC 1.1.0 CSS fallback",
+    "MOTO MONO SC 0.800 Regular",
+    "Maple Mono CN 7.9 Regular"
+  ]
+}

@@ -1,0 +1,17 @@
+Flux Mono SC FONTLOG
+====================
+
+Flux Mono SC is a Modified Version of IBM Plex Mono and IBM Plex Sans SC.
+The original IBM copyright and Reserved Font Name "Plex" declaration remain in
+OFL.txt. Flux Mono SC declares no additional Reserved Font Name.
+
+2026-08-10 — pre-release design phase
+-------------------------------------
+
+- Established the independent family name Flux Mono SC.
+- Fixed the initial upstream inputs to IBM Plex Mono 2.5.0 and IBM Plex Sans SC
+  1.1.0.
+- Established a 600-unit single-cell and 1200-unit double-cell architecture.
+- Selected a restrained 1.02 horizontal expansion for ordinary CJK geometry
+  after internal A/B/C comparison.
+- No installable Flux Mono SC release was produced.

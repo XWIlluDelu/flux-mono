@@ -1,0 +1,162 @@
+{
+  "ascii-identity": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 44
+      }
+    ]
+  },
+  "code-typescript": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 52
+      }
+    ]
+  },
+  "code-python": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 57
+      }
+    ]
+  },
+  "path-data": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 52
+      }
+    ]
+  },
+  "cell-equivalence": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 33
+      }
+    ]
+  },
+  "mixed-columns": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 83
+      }
+    ]
+  },
+  "cjk-punctuation": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 31
+      }
+    ]
+  },
+  "fullwidth": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 31
+      }
+    ]
+  },
+  "greek-math": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 43
+      }
+    ]
+  },
+  "enclosed-number-forms": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 26
+      }
+    ]
+  },
+  "geometric-symbols": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 20
+      }
+    ]
+  },
+  "letterlike-compat": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 20
+      }
+    ]
+  },
+  "box-drawing": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 90
+      }
+    ]
+  },
+  "combining": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 23
+      }
+    ]
+  },
+  "component-reachability": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 15
+      }
+    ]
+  },
+  "rare-sc": {
+    "fonts": [
+      {
+        "familyName": "SC Grid Prototype C",
+        "postScriptName": "SCGridPrototypeC-Regular",
+        "isCustomFont": true,
+        "glyphCount": 15
+      }
+    ]
+  }
+}

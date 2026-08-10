@@ -1,0 +1,16 @@
+e094949e16df3d47092ac8ceeef3928c6b900fbbcd1687be3a8f6a1dad8025c1  ./browser-metrics-final.json
+ed3510a1025fd1d94edd5a037881c1cef0f0823c62e8556bcd346139f9ca4f36  ./browser-platform-fonts.json
+a80c5fb3399710b47d91f7d0f161545f42baab0b0dfac5798f4508f482ddfd7f  ./corpus.json
+39d66de2d5d96e786d212a6cdeaaeeac2ebb4b0f40df553f82a7c8f6b5262a2f  ./geometry-exceptions.json
+e32e43f9ae43d79906af5ee99dcc08d5a104d90c183a1770ca1f15b592823699  ./input-manifest.json
+6cfb27168a4f4161e8bbea6eae705b2153058b7bc0cbc80913a5eabba6e129e7  ./input-structure.json
+c874732fad7898ed31ef89a0027243db482b220f1bf177ae3c984ce491c2f012  ./phase-1-decision.md
+e7fb5e52041f9631482937cd6c7bdb1f081f8e88278581f84eac3ce8c84793b2  ./prototype-verification.json
+9612a1be49a16e8af44d5a9150382c961fde2dd0c5cce084723c5cee93693341  ./README.md
+06b72d6d0331bf6e29763b0b3e9bd08225185ac19c1dc1393ecc2b6c98259ecb  ./screenshots/abc-12.jpg
+6fe583d1594444f936a5ca91f906dfc1de208810d2d49f3e3e0f48ce7a1efd4a  ./screenshots/abc-16.jpg
+b1b361ec91af78fd6021ac6b7b9776b80e92bdcea74ad3b7779dc19d385311c6  ./screenshots/abc-20.jpg
+9b5755387f316c4c322a44a00041f26a8e4d606106a6e2831824856e51bd71f2  ./screenshots/c-16-final-corpus.png
+4a72c6df524d8d9280a7915575a0a7256228f895804f7fac58c7c3d172aa0c60  ./screenshots/fallback.png
+8d5e169b49a7753cc89c2adda87b9b2c3a520b2b4466bbfb7772dd9aa967e16f  ./screenshots/maple-16-final-corpus.png
+c60a94ece2277617ce6761c3d851d1f7a130f2c4122b818aebe7e639c271100a  ./screenshots/moto-16-final-corpus.png

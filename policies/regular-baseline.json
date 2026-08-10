@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "family": {
+    "primaryName": "Flux Mono SC",
+    "postScriptPrefix": "FluxMonoSC",
+    "reservedFontNames": []
+  },
+  "grid": {
+    "unitsPerEm": 1000,
+    "singleCell": 600,
+    "doubleCell": 1200,
+    "markCell": 0
+  },
+  "ownership": {
+    "overlappingUnicodeMappings": "mono",
+    "monoOnlyMappings": "mono",
+    "sansOnlyMappings": "sans-sc",
+    "changedExistingGlyphs": "clone-and-rebind"
+  },
+  "ordinaryCjk": {
+    "source": "sans-sc",
+    "sourceAdvanceMinimum": 900,
+    "sourceAdvanceMaximum": 1100,
+    "targetAdvance": 1200,
+    "xScale": 1.02,
+    "yScale": 1.0,
+    "horizontalAlignment": "center-source-advance",
+    "verticalAlignment": "preserve"
+  },
+  "prototype": {
+    "mappings": 29941,
+    "glyphs": 29904,
+    "regularWoff2Sha256": "bd9a62bc1946fdea7bcc9f7dfb4995ed858e50857909e4fdff3956a6e25b0a20",
+    "releaseEligible": false
+  }
+}
