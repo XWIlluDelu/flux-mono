@@ -60,7 +60,7 @@ Do not promote the phase-one temporary prototype into a release builder.
 ## License
 
 Flux Mono SC and this font project are distributed as Font Software under the
-[SIL Open Font License 1.1](OFL.txt). The original IBM copyright and Reserved
+[SIL Open Font License 1.1](LICENSE.txt). The original IBM copyright and Reserved
 Font Name `Plex` declaration are retained. Flux Mono SC does not use `Plex` in
 its primary font names and declares no additional Reserved Font Name.
 

@@ -143,12 +143,12 @@ def main() -> None:
         fail("npm archives are provenance evidence, not tracked build inputs")
 
     original_ofl = (SOURCES / "OFL-IBM-PLEX.txt").read_text(encoding="utf-8")
-    project_ofl = (ROOT / "OFL.txt").read_text(encoding="utf-8")
+    project_ofl = (ROOT / "LICENSE.txt").read_text(encoding="utf-8")
     rfn = 'Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"'
     if rfn not in original_ofl or rfn not in project_ofl:
         fail("the original IBM copyright and Plex RFN declaration must be retained")
     if "Modifications copyright © 2026 XWIlluDelu." not in project_ofl:
-        fail("the modification copyright is missing from OFL.txt")
+        fail("the modification copyright is missing from LICENSE.txt")
 
     print(json.dumps(report, indent=2, sort_keys=True))
 

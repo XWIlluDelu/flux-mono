@@ -3,7 +3,7 @@ Flux Mono SC FONTLOG
 
 Flux Mono SC is a Modified Version of IBM Plex Mono and IBM Plex Sans SC.
 The original IBM copyright and Reserved Font Name "Plex" declaration remain in
-OFL.txt. Flux Mono SC declares no additional Reserved Font Name.
+LICENSE.txt. Flux Mono SC declares no additional Reserved Font Name.
 
 2026-08-10 — pre-release design phase
 -------------------------------------

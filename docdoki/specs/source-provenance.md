@@ -27,7 +27,7 @@ script.
 - `tools/check_sources.py` independently hashes and opens every tracked source,
   rejects unlisted package archives, and confirms the retained IBM copyright and
   `Plex` Reserved Font Name declaration.
-- `OFL.txt` adds the modification copyright without removing or weakening the
+- `LICENSE.txt` adds the modification copyright without removing or weakening the
   original IBM notice or OFL terms.
 
 ## Sources

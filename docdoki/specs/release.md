@@ -1,7 +1,7 @@
 ---
 purpose: Tagged releases are self-contained OFL desktop and Web font artifacts with one manifest and explicit consumer pinning.
 covers:
-  - OFL.txt
+  - LICENSE.txt
   - NOTICE.md
   - FONTLOG.txt
 ---

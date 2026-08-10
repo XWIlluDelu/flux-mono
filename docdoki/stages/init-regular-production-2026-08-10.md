@@ -7,7 +7,7 @@ scope:
   - artifacts/**
   - evidence/**
   - README.md
-  - OFL.txt
+  - LICENSE.txt
   - NOTICE.md
   - FONTLOG.txt
 ---
