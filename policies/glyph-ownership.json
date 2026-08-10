@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "family": "Flux Mono SC",
+  "scope": "Regular",
+  "sharedMappingOwner": "mono",
+  "singleSourceOwner": "source",
+  "excludedUnicodeRanges": [
+    {
+      "first": "E000",
+      "last": "F8FF",
+      "reason": "upstream-internal private-use aliases are not part of Flux's public character set"
+    },
+    {
+      "first": "F0000",
+      "last": "FFFFD",
+      "reason": "private-use characters have no stable cross-font semantics"
+    },
+    {
+      "first": "100000",
+      "last": "10FFFD",
+      "reason": "private-use characters have no stable cross-font semantics"
+    }
+  ],
+  "overrides": {}
+}

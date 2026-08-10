@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flux Mono SC Regular/Medium evidence</title>
+<style>
+@font-face {
+  font-family: "Flux Mono SC Test";
+  src: url("../../artifacts/regular/FluxMonoSC-Regular.woff2?v=4") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: "Flux Mono SC Test";
+  src: url("../../artifacts/medium/FluxMonoSC-Medium.woff2?v=4") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+}
+:root { color-scheme: light; font-family: system-ui, sans-serif; background: #f2efe8; color: #17211c; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px; }
+main { width: min(1180px, 100%); margin: auto; }
+h1 { margin: 0; font-size: 26px; }
+.meta { margin: 6px 0 24px; color: #526059; }
+section { background: #fffefa; border: 1px solid #d8d4ca; border-radius: 12px; margin: 14px 0; padding: 14px 18px 16px; }
+h2 { margin: 0 0 9px; color: #657069; font: 600 12px/1.2 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+.sample { font-family: "Flux Mono SC Test"; font-size: 16px; line-height: 1.55; white-space: pre-wrap; font-variant-ligatures: none; font-synthesis: none; }
+.sample--medium { font-weight: 500; }
+.grid { background: repeating-linear-gradient(to right, transparent 0, transparent calc(0.6em - 1px), rgba(160, 64, 48, .15) calc(0.6em - 1px), rgba(160, 64, 48, .15) .6em); }
+.metrics { display: flex; gap: 24px; font-family: "Flux Mono SC Test"; font-size: 20px; font-synthesis: none; }
+.metrics > span { border-bottom: 2px solid #ad4937; }
+</style>
+</head>
+<body>
+<main>
+<h1>Flux Mono SC · Regular/Medium 0.100</h1>
+<p class="meta">Fixed 600/1200-cell corpus · Chromium rendering</p>
+<section><h2>Grid identity · Regular</h2><div class="metrics"><span id="ascii">0123456789</span><span id="han">网格严格对</span><span id="box">┌────────┐</span><span id="full">ＡＢＣ１２</span></div></section>
+<section><h2>Grid identity · Medium</h2><div class="metrics sample--medium"><span id="ascii-medium">0123456789</span><span id="han-medium">网格严格对</span><span>ⅠⅡⅢ ①⑴ ℃℉℡ ■△</span></div></section>
+<section><h2>ASCII identity</h2><div class="sample grid">0O1Il|  rn m w  []{}()  &lt;/&gt;  /\  _-+=  @#$%&amp;</div></section>
+<section><h2>TypeScript</h2><div class="sample grid">const 用户 = await model.run("研究"); // latency &lt;= 42ms</div></section>
+<section><h2>Python</h2><div class="sample grid">def 计算结果(samples: list[float]) -&gt; 结果: return sum(samples)</div></section>
+<section><h2>Paths and data</h2><div class="sample grid">src/模型/runner.ts   a1b2c3d  12:48:07  98.25%  ±0.003</div></section>
+<section><h2>Mixed columns</h2><div class="sample grid">ID      状态      VALUE     备注
+A-017   运行中    12.500    正常
+B-203   已完成    -0.042    待复核</div></section>
+<section><h2>SC punctuation</h2><div class="sample grid">中文，。！？；：、“双引号”‘单引号’（）【】《》〈〉……——</div></section>
+<section><h2>Fullwidth forms</h2><div class="sample grid">ＡＢＣＤＥ １２３４５ ，．：；！？ （）［］｛｝ ＜＝＞＋－</div></section>
+<section><h2>Greek and math</h2><div class="sample grid">αβγδε ζηθικ λμνξο πρστυ φχψω  ∑∫√∞≈≠≤≥±×÷℃℉</div></section>
+<section><h2>Ambiguous-width number forms</h2><div class="sample grid">ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ  ①②③⑩⑴⑵⑶⑽⒈⒉⒊⒑</div></section>
+<section><h2>Geometric and technical symbols</h2><div class="sample grid">■□▲△▼▽◆◇◊○●◎◢◣◤◥  ⌒〈</div></section>
+<section><h2>Letterlike compatibility</h2><div class="sample grid">℃℉ № ℅ ™ ℡ ℓ Ω ℮ ㏑ ㏒</div></section>
+<section><h2>Box drawing</h2><div class="sample grid">┌────────┬────────┐
+│ result │ 结果值 │
+├────────┼────────┤
+│ 42.000 │ 正常   │
+└────────┴────────┘</div></section>
+<section><h2>Combining and components</h2><div class="sample grid">á ë n̲ x̶  café  Å  ǹ ḿ   ǘ ǜ Ǘ Ǜ ǚ ǖ</div></section>
+<section><h2>Rare SC and extensions</h2><div class="sample grid">龘齉靐𠔉𠦝𡗗  ⺁⺄⻬  ㈠㊣</div></section>
+</main>
+<script>
+(async () => {
+  await document.fonts.ready;
+  const ids = ["ascii", "han", "box", "full", "ascii-medium", "han-medium"];
+  const widths = Object.fromEntries(ids.map(id => [id, document.getElementById(id).getBoundingClientRect().width]));
+  window.__fluxEvidence = {
+    widths,
+    family: getComputedStyle(document.querySelector(".sample")).fontFamily,
+    loaded: {
+      regular: document.fonts.check('400 20px "Flux Mono SC Test"'),
+      medium: document.fonts.check('500 20px "Flux Mono SC Test"'),
+    },
+    mediumWeight: getComputedStyle(document.getElementById("ascii-medium")).fontWeight,
+    bodyScrollWidth: document.body.scrollWidth,
+    bodyClientWidth: document.body.clientWidth,
+  };
+})();
+</script>
+</body>
+</html>

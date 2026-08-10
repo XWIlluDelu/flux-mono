@@ -16,20 +16,24 @@ builder's success or reuse its implementation decisions.
 - The verifier reads serialized source and policy inputs independently; it does
   not import builder modules, builder helper functions, or builder output
   summaries.
-- Exact cmap union, width classes, glyph ownership, transformed geometry, cloned
-  reachability, table closure, names, copyright, license metadata, and hashes are
-  checked structurally.
+- Exact public cmap union-minus-PUA, width classes, glyph ownership,
+  weight-specific source geometry, the one declared U+9752 source repair, table
+  closure, names, copyright, license metadata, and hashes are checked
+  structurally for both Regular and Medium.
 - Every visible mapped code point shapes under `en`, `zh-Hans`, `zh-Hant`, `ja`,
   and `ko`; corpus sequences exercise combining marks, substitutions, mixed
   scripts, compatibility forms, symbols, and box drawing.
 - FreeType loads the complete mapped repertoire. HarfBuzz verifies aggregate
   advances and language-specific substitutions from decoded SFNT bytes rather
   than assuming the local HarfBuzz build can decode WOFF2.
-- Chromium proves exact 1:2 advances, custom-font ownership without fallback,
-  multiple CSS sizes, representative symbol geometry, no overflow, and a clean
-  console.
-- Desktop terminal evidence covers at least one renderer whose cell policy is
-  the pinned width-policy source.
+- Chromium proves exact 1:2 advances for genuine 400 and 500 faces with
+  synthesis disabled, custom-font ownership without fallback, representative
+  symbol geometry, no overflow, and a clean console.
+- Ghostty 1.3.1 resolves representative ASCII, CJK, packed-Roman, enclosed, and
+  composed compatibility characters to Flux Mono SC under an isolated config;
+  Ghostty's pinned Unicode 17 tables are also the serialized width-policy source.
+- The Web verifier proves 112 files form two disjoint 56-shard partitions, each
+  exactly matching the complete static face and generated CSS ranges.
 - A release manifest is produced only after all required checks pass against the
   exact release files.
 
@@ -37,5 +41,5 @@ builder's success or reuse its implementation decisions.
 
 - A screenshot alone does not prove glyph ownership, complete coverage, or
   reachability safety.
-- Passing the phase-one structural prototype does not attest production layout,
-  hinting, names, or release packaging.
+- Passing the archived phase-one prototype does not attest a current release;
+  only the checked production artifacts and their independent verifiers do.

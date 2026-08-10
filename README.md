@@ -12,25 +12,23 @@ IBM and the Plex designers are acknowledged only as upstream contributors.
 
 ## Current state
 
-The Regular structural prototype has established that the two inputs can form a
-29,941-code-point union with exact 1:2 browser advances. Ordinary CJK geometry
-uses a 1200-unit cell and a restrained 1.02 horizontal expansion. That prototype
-is evidence, not a release: layout merging, category-specific symbol geometry,
-hinting, additional weights, and independent release verification remain under
-development.
+Version 0.1.0 provides Regular 400 and Medium 500. Each face contains 29,835
+public Unicode mappings after deliberately excluding 106 upstream private-use
+aliases. Every mapping follows a pinned 0/600/1200-unit mark/single/double-cell
+policy. Ordinary CJK uses a 1200-unit cell and a restrained 1.02 horizontal
+expansion; ambiguous one-cell symbols use explicit category geometry inspired by
+mature CJK monospace practice rather than one catch-all horizontal compression.
 
-No Flux Mono SC font is currently released. Files under `evidence/phase-1/`
-are internal comparison witnesses and must not be installed or redistributed as
+The checked artifacts include:
+
+- desktop TTF and complete WOFF2 files for both weights;
+- 112 Unicode-range Web WOFF2 shards and one offline CSS file;
+- build reports, source/provenance manifests, and SHA-256 sums;
+- independent whole-cmap, source-geometry, shaping, FreeType, Web-partition, and
+  Chromium witnesses.
+
+Files under `evidence/phase-1/` remain internal comparison witnesses and are not
 release artifacts.
-
-## Intended outputs
-
-Once the Regular contract is complete, this repository will produce:
-
-- desktop TTF and complete WOFF2 files;
-- Unicode-range Web WOFF2 shards and CSS;
-- a source/provenance manifest and SHA-256 sums;
-- independent whole-cmap, shaping, rasterizer, browser, and terminal checks.
 
 Consumers such as Inspire will vendor only tagged release artifacts and their
 manifest. They will not copy this repository's build logic or fetch fonts from a
@@ -53,9 +51,17 @@ glyph source for Flux Mono SC.
 
 ## Build
 
-The production builder is not implemented yet. The active design and build
-contract is indexed by [`docdoki/spec_abstract.md`](docdoki/spec_abstract.md).
-Do not promote the phase-one temporary prototype into a release builder.
+```sh
+uv sync --frozen
+make build
+make verify
+```
+
+`make build` consumes only the checked, hash-pinned inputs and serialized
+policies. A repeated build is byte-identical. `make verify` runs an independent
+source, width, ownership, face, and Web-delivery audit; verifier modules do not
+import builder conclusions. The design contract is indexed by
+[`docdoki/spec_abstract.md`](docdoki/spec_abstract.md).
 
 ## License
 

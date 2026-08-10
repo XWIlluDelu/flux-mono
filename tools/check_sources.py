@@ -22,13 +22,22 @@ EXPECTED_SOURCES = {
         "archiveSha256": "55b5ffcfcd5e9db36ef2070b2b07a573434ca02c6f3be2b921c0b88fff29acad",
         "archiveBytes": 3125106,
         "family": "IBM Plex Mono",
-        "file": {
-            "path": "ibm-plex-mono-2.5.0/IBMPlexMono-Regular.woff2",
-            "sha256": "ba204497f16b6d334cee9d1e963a831b73e3a56e1d6300a8489d18df7214b350",
-            "bytes": 49248,
-            "style": "Regular",
-            "weight": 400,
-        },
+        "files": [
+            {
+                "path": "ibm-plex-mono-2.5.0/IBMPlexMono-Regular.woff2",
+                "sha256": "ba204497f16b6d334cee9d1e963a831b73e3a56e1d6300a8489d18df7214b350",
+                "bytes": 49248,
+                "style": "Regular",
+                "weight": 400,
+            },
+            {
+                "path": "ibm-plex-mono-2.5.0/IBMPlexMono-Medium.woff2",
+                "sha256": "33faf307fa6031fb4062276d7320a6d632de890cbb347576fd80cfa01077bc25",
+                "bytes": 50400,
+                "style": "Medium",
+                "weight": 500,
+            },
+        ],
     },
     "ibm-plex-sans-sc-1.1.0": {
         "package": "@ibm/plex-sans-sc",
@@ -39,13 +48,22 @@ EXPECTED_SOURCES = {
         "archiveBytes": 119629987,
         "family": "IBM Plex Sans SC",
         "postinstallPresentButNeverExecuted": True,
-        "file": {
-            "path": "ibm-plex-sans-sc-1.1.0/IBMPlexSansSC-Regular.woff2",
-            "sha256": "dc51399ce38f7200806df891476d7216a81c8aede47284e421a54413608c407c",
-            "bytes": 3813972,
-            "style": "Regular",
-            "weight": 400,
-        },
+        "files": [
+            {
+                "path": "ibm-plex-sans-sc-1.1.0/IBMPlexSansSC-Regular.woff2",
+                "sha256": "dc51399ce38f7200806df891476d7216a81c8aede47284e421a54413608c407c",
+                "bytes": 3813972,
+                "style": "Regular",
+                "weight": 400,
+            },
+            {
+                "path": "ibm-plex-sans-sc-1.1.0/IBMPlexSansSC-Medium.woff2",
+                "sha256": "e0b63393631466eaca682444a0734eac6f3d6e9667d133e50ae1eeafae525cb6",
+                "bytes": 3982736,
+                "style": "Medium",
+                "weight": 500,
+            },
+        ],
     },
 }
 
@@ -83,8 +101,8 @@ def verify_font(source_id: str, entry: dict[str, object]) -> dict[str, object]:
             fail(f"{source_id}: required TrueType/layout tables are missing")
         if font["OS/2"].usWeightClass != entry.get("weight"):
             fail(f"{source_id}: source weight metadata drifted")
-        family = font["name"].getDebugName(1)
-        style = font["name"].getDebugName(2)
+        family = font["name"].getDebugName(16) or font["name"].getDebugName(1)
+        style = font["name"].getDebugName(17) or font["name"].getDebugName(2)
         if family != EXPECTED_SOURCES[source_id]["family"] or style != entry.get("style"):
             fail(f"{source_id}: source family/style metadata drifted")
         copyright_text = font["name"].getDebugName(0) or ""
@@ -131,11 +149,17 @@ def main() -> None:
         if "postinstallPresentButNeverExecuted" in expected and source.get("postinstallPresentButNeverExecuted") is not True:
             fail(f"{source_id}: postinstall boundary is missing")
         files = source.get("files")
-        if not isinstance(files, list) or len(files) != 1 or not isinstance(files[0], dict):
-            fail(f"{source_id}: Regular source inventory must contain one file")
-        if files[0] != expected["file"]:
-            fail(f"{source_id}: selected Regular source inventory drifted")
-        report["sources"][source_id] = verify_font(source_id, files[0])  # type: ignore[index]
+        if (
+            not isinstance(files, list)
+            or len(files) != 2
+            or not all(isinstance(entry, dict) for entry in files)
+        ):
+            fail(f"{source_id}: Regular/Medium source inventory must contain two files")
+        if files != expected["files"]:
+            fail(f"{source_id}: selected source inventory drifted")
+        report["sources"][source_id] = [
+            verify_font(source_id, entry) for entry in files
+        ]
 
     if ids != set(EXPECTED_SOURCES):
         fail("source package set is incomplete")

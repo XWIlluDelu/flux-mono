@@ -6,4 +6,6 @@
 /docdoki/private/
 __pycache__/
 *.py[cod]
+**/.zig-cache/
+**/zig-out/
 .DS_Store

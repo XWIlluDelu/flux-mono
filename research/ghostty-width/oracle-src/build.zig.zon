@@ -1,0 +1,13 @@
+.{
+    .name = .flux_width_oracle,
+    .version = "0.0.0",
+    .fingerprint = 0xdefaeae2ce936f1a,
+    .minimum_zig_version = "0.15.2",
+    .dependencies = .{
+        .uucode = .{
+            .url = "https://deps.files.ghostty.org/uucode-0.2.0-ZZjBPqZVVABQepOqZHR7vV_NcaN-wats0IB6o-Exj6m9.tar.gz",
+            .hash = "uucode-0.2.0-ZZjBPqZVVABQepOqZHR7vV_NcaN-wats0IB6o-Exj6m9",
+        },
+    },
+    .paths = .{""},
+}

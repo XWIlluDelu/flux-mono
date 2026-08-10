@@ -1,5 +1,5 @@
 ---
-purpose: Two exact OFL IBM source faces form a local, script-free and independently hash-checked build boundary.
+purpose: Exact Regular/Medium files from two OFL IBM packages form a local, script-free and independently hash-checked build boundary.
 covers:
   - sources/**
   - tools/check_sources.py
@@ -18,9 +18,13 @@ script.
 - `sources/manifest.json` is the authority for package identity, version,
   gitHead, npm archive integrity, archive SHA-256, selected file size, and
   selected file SHA-256.
-- The Regular inputs are exact WOFF2 files from `@ibm/plex-mono@2.5.0` and
-  `@ibm/plex-sans-sc@1.1.0`; both are 1000-UPM TrueType-outline fonts carrying
-  their expected family, style, weight, cmap, GSUB, and GPOS structures.
+- The Regular and Medium inputs are exact WOFF2 files from
+  `@ibm/plex-mono@2.5.0` and `@ibm/plex-sans-sc@1.1.0`; all are 1000-UPM
+  TrueType-outline fonts carrying their expected family, style, weight, cmap,
+  GSUB, and GPOS structures.
+- Sans SC Medium contains a weight-correct `uni9752` glyph but omits its cmap
+  entry. The immutable source checker records that fact; `policies/source-repairs.json`
+  is the only authority allowed to bind it to U+9752 during derivation.
 - Normal builds read only tracked source files. A future source-renewal tool may
   download an npm archive into a temporary directory only after authenticating
   its registry integrity, and must extract without running scripts.

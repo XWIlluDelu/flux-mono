@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "repairs": [
+    {
+      "source": "ibm-plex-sans-sc-1.1.0",
+      "style": "Medium",
+      "codepoint": "9752",
+      "glyph": "uni9752",
+      "reason": "The upstream Medium font contains the weight-correct glyph but omits its Unicode cmap mapping; the other selected weight maps U+9752 to the same-named glyph."
+    }
+  ]
+}

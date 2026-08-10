@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "family": "Flux Mono SC",
+  "scope": "Regular-and-Medium",
+  "sourceUnitsPerEm": 1000,
+  "defaults": {
+    "monoUnchanged": "preserve",
+    "sansZeroCell": "previous-cell-mark",
+    "sansOneCell": "fit-x",
+    "sansTwoCell": "wide-cell-x-1.02"
+  },
+  "uniformFitRanges": [
+    { "first": "2460", "last": "249B", "reason": "preserve enclosed-number and punctuation proportions" }
+  ],
+  "uniformFitCodepoints": [
+    "25A0", "25A1", "25B2", "25B3", "25BC", "25BD", "25C6", "25C7",
+    "25CB", "25CE", "25CF", "25E2", "25E3", "25E4", "25E5",
+    "2605", "2606", "2609", "2640", "2642"
+  ],
+  "packedRomanCodepoints": {
+    "2160": "I", "2161": "II", "2162": "III", "2163": "IV",
+    "2164": "V", "2165": "VI", "2166": "VII", "2167": "VIII",
+    "2168": "IX", "2169": "X", "216A": "XI", "216B": "XII",
+    "2170": "i", "2171": "ii", "2172": "iii", "2173": "iv",
+    "2174": "v", "2175": "vi", "2176": "vii", "2177": "viii",
+    "2178": "ix", "2179": "x"
+  },
+  "packedRoman": { "inkMargin": 20, "inkGap": 20 },
+  "composedCodepoints": {
+    "1E3F": "mono-m-plus-acute",
+    "2103": "degree-plus-C",
+    "2105": "care-of",
+    "2109": "degree-plus-F",
+    "2121": "TEL"
+  },
+  "compositions": {
+    "mono-m-plus-acute": [
+      { "character": "m", "transform": [1, 0, 0, 1, 0, 0] },
+      { "character": "́", "transform": [1, 0, 0, 1, 265, 0] }
+    ],
+    "degree-plus-C": [
+      { "character": "°", "transform": [0.45, 0, 0, 0.45, -15, 350] },
+      { "character": "C", "transform": [0.85, 0, 0, 0.85, 130, 0] }
+    ],
+    "degree-plus-F": [
+      { "character": "°", "transform": [0.45, 0, 0, 0.45, -15, 350] },
+      { "character": "F", "transform": [0.85, 0, 0, 0.85, 130, 0] }
+    ],
+    "care-of": [
+      { "character": "c", "transform": [0.45, 0, 0, 0.45, -10, 380] },
+      { "character": "/", "transform": [0.75, 0, 0, 0.75, 75, 0] },
+      { "character": "o", "transform": [0.45, 0, 0, 0.45, 350, -10] }
+    ],
+    "TEL": [
+      { "character": "T", "transform": [0.42, 0, 0, 0.42, -5, 180] },
+      { "character": "E", "transform": [0.42, 0, 0, 0.42, 185, 180] },
+      { "character": "L", "transform": [0.42, 0, 0, 0.42, 374, 180] }
+    ]
+  }
+}

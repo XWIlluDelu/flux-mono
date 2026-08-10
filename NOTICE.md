@@ -13,7 +13,7 @@ The retained upstream notice is:
 > Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
 
 Modifications are copyright © 2026 XWIlluDelu. The released primary family and
-PostScript names will be `Flux Mono SC` and `FluxMonoSC-*`; they do not use the
+PostScript names are `Flux Mono SC` and `FluxMonoSC-*`; they do not use the
 Reserved Font Name `Plex`. No additional Reserved Font Name is declared for the
 modified font.
 

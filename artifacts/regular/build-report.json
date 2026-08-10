@@ -1,0 +1,45 @@
+{
+  "cellUnits": 600,
+  "decomposedSourceComposites": {
+    "mono": 477,
+    "sans": 6
+  },
+  "doubleCellUnits": 1200,
+  "excludedPrivateUseMappings": 106,
+  "family": "Flux Mono SC",
+  "inputs": {
+    "policies/geometry.json": "31bde4896261feb628b4afaf1ededbc20d987d13c5fa45bc9381d82ba91b1ac3",
+    "policies/regular-widths.tsv": "a64791db9734a6c9f7589ad5233b426e6d7651ea4b280046d3433b11d50e52fb",
+    "policies/source-repairs.json": "a600e41cd2270b1d0eb81b5f67ae4a49030e47a5ad60fb8d2bf4ec3bdea23ac8",
+    "sources/ibm-plex-mono-2.5.0/IBMPlexMono-Regular.woff2": "ba204497f16b6d334cee9d1e963a831b73e3a56e1d6300a8489d18df7214b350",
+    "sources/ibm-plex-sans-sc-1.1.0/IBMPlexSansSC-Regular.woff2": "dc51399ce38f7200806df891476d7216a81c8aede47284e421a54413608c407c"
+  },
+  "outputs": {
+    "FluxMonoSC-Regular.ttf": {
+      "bytes": 7956228,
+      "sha256": "f6e7f6fc28ceb85879702cbdf2a23221201ae20793dd1f2c25c789e3162f6687"
+    },
+    "FluxMonoSC-Regular.woff2": {
+      "bytes": 3718356,
+      "sha256": "92219c34ff825c151ba9499461c62bfff1b6ce13771929c32310367c243fbfae"
+    }
+  },
+  "publicMappings": 29835,
+  "schemaVersion": 1,
+  "statistics": {
+    "0-cell-mappings": 32,
+    "1-cell-mappings": 1199,
+    "2-cell-mappings": 28604,
+    "composed-glyphs": 5,
+    "mono-owned-glyphs": 1047,
+    "packed-roman-glyphs": 22,
+    "sans-owned-glyphs": 28589,
+    "transformed-glyphs": 28563,
+    "uniform-fit-glyphs": 70,
+    "x-fit-glyphs": 87
+  },
+  "style": "Regular",
+  "version": "0.100",
+  "weight": 400,
+  "wideOutlineScaleX": 1.02
+}

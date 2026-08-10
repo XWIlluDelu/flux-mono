@@ -17,6 +17,13 @@
           "bytes": 49248,
           "style": "Regular",
           "weight": 400
+        },
+        {
+          "path": "ibm-plex-mono-2.5.0/IBMPlexMono-Medium.woff2",
+          "sha256": "33faf307fa6031fb4062276d7320a6d632de890cbb347576fd80cfa01077bc25",
+          "bytes": 50400,
+          "style": "Medium",
+          "weight": 500
         }
       ]
     },
@@ -37,6 +44,13 @@
           "bytes": 3813972,
           "style": "Regular",
           "weight": 400
+        },
+        {
+          "path": "ibm-plex-sans-sc-1.1.0/IBMPlexSansSC-Medium.woff2",
+          "sha256": "e0b63393631466eaca682444a0734eac6f3d6e9667d133e50ae1eeafae525cb6",
+          "bytes": 3982736,
+          "style": "Medium",
+          "weight": 500
         }
       ]
     }

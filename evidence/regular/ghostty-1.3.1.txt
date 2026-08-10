@@ -1,0 +1,15 @@
+Ghostty 1.3.1 · fontconfig_freetype · 2026-08-10
+Temporary isolated config: font-family = Flux Mono SC
+Temporary fontconfig dirs: artifacts/regular and artifacts/medium
+
+U+0041 « A » found in face “Flux Mono SC”.
+U+4E2D « 中 » found in face “Flux Mono SC”.
+U+2160 « Ⅰ » found in face “Flux Mono SC”.
+U+2460 « ① » found in face “Flux Mono SC”.
+U+2103 « ℃ » found in face “Flux Mono SC”.
+U+2121 « ℡ » found in face “Flux Mono SC”.
+
+The selected code, CJK, packed-Roman, enclosed, and composed compatibility
+samples all resolve to Flux Mono SC without font fallback. Ghostty's own pinned
+Unicode 17 width data is the serialized width-policy authority; the independent
+font verifier checks every resulting advance against 0/600/1200 units.
