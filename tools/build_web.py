@@ -23,7 +23,7 @@ WIDTH_POLICY = ROOT / "policies/regular-widths.tsv"
 SHARD_POLICY = ROOT / "policies/web-shards.json"
 OUTPUT = ROOT / "artifacts/web"
 FAMILY = "Flux Mono SC"
-VERSION = "1.000"
+VERSION = "1.001"
 
 
 def sha256(path: Path) -> str:
@@ -107,7 +107,6 @@ def subset_one(task: tuple[str, int, str, str, tuple[int, ...], str]) -> tuple[s
     staging = Path(staging_text)
     font = TTFont(source_text, lazy=False, recalcTimestamp=False)
     options = subset.Options()
-    options.flavor = "woff2"
     options.hinting = False
     if shard_id == "core":
         options.layout_features = ["*"]
@@ -134,6 +133,7 @@ def subset_one(task: tuple[str, int, str, str, tuple[int, ...], str]) -> tuple[s
             for codepoint, glyph_name in cmap_table.cmap.items()
             if codepoint in requested
         }
+    font.flavor = "woff2"
     font.recalcTimestamp = False
     output = staging / f"FluxMonoSC-{style}-{shard_id}.woff2"
     font.save(output, reorderTables=True)

@@ -5,6 +5,19 @@ Flux Mono SC is a Modified Version of IBM Plex Mono and IBM Plex Sans SC.
 The original IBM copyright and Reserved Font Name "Plex" declaration remain in
 LICENSE.txt. Flux Mono SC declares no additional Reserved Font Name.
 
+2026-12-08 — version 1.0.1 (font version 1.001)
+-----------------------------------------------
+
+- Fixed Web shard output in `tools/build_web.py` by setting `TTFont.flavor =
+  "woff2"` when saving shards (removing the ineffective `subset.Options().flavor`
+  setting); all 112 `web/*.woff2` shards are now true WOFF2 files (`wOF2` header
+  and Brotli-compressed tables) rather than plain SFNT TrueType binaries.
+- Added container magic, WOFF2 header, and `TTFont.flavor` checks for all 112
+  Web shards in `tools/verify_web.py` and for full TTF/WOFF2 faces in
+  `tools/verify_regular.py`.
+- Preserved exact glyph coverage, outlines, advances, vertical metrics, license
+  metadata, and the disjoint CSS `unicode-range` partition from v1.0.0.
+
 2026-12-08 — version 1.0.0 (font version 1.000)
 -----------------------------------------------
 

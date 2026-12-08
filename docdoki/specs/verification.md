@@ -34,9 +34,11 @@ builder's success or reuse its implementation decisions.
 - Ghostty 1.3.1 resolves representative ASCII, CJK, packed-Roman, enclosed, and
   composed compatibility characters to Flux Mono SC under an isolated config;
   Ghostty's pinned Unicode 17 tables are also the serialized width-policy source.
-- The Web verifier proves 112 files form two disjoint 56-shard partitions, each
-  exactly matching the complete static face, vertical metrics, copyright/license
-  `name` IDs (0, 13, 14), and generated CSS ranges.
+- The Web verifier proves 112 files are valid WOFF2 containers (`wOF2` header
+  and `woff2` flavor) forming two disjoint 56-shard partitions, each exactly
+  matching the complete static face, vertical metrics, copyright/license `name`
+  IDs (0, 13, 14), and generated CSS ranges; the static-face verifier checks
+  plain SFNT (`00010000`) and WOFF2 (`wOF2`) containers for full faces.
 - A release manifest is produced only after all required checks pass against the
   exact release files.
 

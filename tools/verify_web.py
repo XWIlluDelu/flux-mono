@@ -21,7 +21,7 @@ BASELINE_POLICY = ROOT / "policies/regular-baseline.json"
 OUTPUT = ROOT / "artifacts/web"
 MANIFEST = OUTPUT / "manifest.json"
 CSS = OUTPUT / "flux-mono-sc.css"
-VERSION = "1.000"
+VERSION = "1.001"
 COPYRIGHT = "Copyright IBM Corp. 2017, 2019. Modifications Copyright 2026 XWIlluDelu."
 LICENSE_DESC = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
 LICENSE_URL = "https://openfontlicense.org/open-font-license-official-text/"
@@ -141,6 +141,8 @@ def main() -> None:
             assert path.stat().st_size == entry["bytes"]
             assert sha256(path) == entry["sha256"]
             shard = TTFont(path, checkChecksums=2, lazy=False)
+            assert shard.flavor == "woff2", (path.name, shard.flavor)
+            assert shard.sfntVersion == "\x00\x01\x00\x00", (path.name, shard.sfntVersion)
             shard_cmap = shard.getBestCmap()
             assert shard_cmap is not None
             codepoints = set(shard_cmap)

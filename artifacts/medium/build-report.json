@@ -18,11 +18,11 @@
   "outputs": {
     "FluxMonoSC-Medium.ttf": {
       "bytes": 7922028,
-      "sha256": "2c63b88fd5ee48f18b220ac815308cfa599845464a0ef866bf0fb11c344a90fd"
+      "sha256": "ed75ccb02764f9967e3d752b375f191196b80d78255118f010cf20776f5c85ab"
     },
     "FluxMonoSC-Medium.woff2": {
-      "bytes": 3873120,
-      "sha256": "4010a2cf280a17d0f1099fd1c605b67664653f1a5fe39a2c71b4439bdcee81ac"
+      "bytes": 3873580,
+      "sha256": "97c38356c6825b7157e5672296015157b18df9e3c22529726647273bc4e9726b"
     }
   },
   "publicMappings": 29835,
@@ -40,7 +40,7 @@
     "x-fit-glyphs": 87
   },
   "style": "Medium",
-  "version": "1.000",
+  "version": "1.001",
   "verticalMetrics": {
     "capHeight": 698,
     "hheaAscent": 1000,

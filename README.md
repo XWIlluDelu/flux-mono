@@ -1,7 +1,7 @@
 # Flux Mono SC
 
 Simplified Chinese monospace font for code, terminals, and aligned tables
-(**v1.0.0**, OpenType font version `1.000`). **IBM Plex Mono** owns every
+(**v1.0.1**, OpenType font version `1.001`). **IBM Plex Mono** owns every
 public character it covers (including all 393 shared code points); **IBM Plex
 Sans SC** supplies the rest, with selected compatibility signs (`ḿ`, `℃`, `℅`,
 `℉`, `℡`) and Roman numerals (`Ⅰ`–`Ⅻ`, `ⅰ`–`ⅹ`) built from Mono shapes.
@@ -18,10 +18,10 @@ Sans SC** supplies the rest, with selected compatibility signs (`ḿ`, `℃`, `�
 
 ## Download & install
 
-Download release [v1.0.0](https://github.com/XWIlluDelu/flux-mono/releases/tag/v1.0.0):
-[`FluxMonoSC-1.0.0.zip`](https://github.com/XWIlluDelu/flux-mono/releases/download/v1.0.0/FluxMonoSC-1.0.0.zip)
-and [`SHA256SUMS`](https://github.com/XWIlluDelu/flux-mono/releases/download/v1.0.0/SHA256SUMS).
-Paths below are inside the unzipped `FluxMonoSC-1.0.0/` package (also indexed
+Download release [v1.0.1](https://github.com/XWIlluDelu/flux-mono/releases/tag/v1.0.1):
+[`FluxMonoSC-1.0.1.zip`](https://github.com/XWIlluDelu/flux-mono/releases/download/v1.0.1/FluxMonoSC-1.0.1.zip)
+and [`SHA256SUMS`](https://github.com/XWIlluDelu/flux-mono/releases/download/v1.0.1/SHA256SUMS).
+Paths below are inside the unzipped `FluxMonoSC-1.0.1/` package (also indexed
 in its `manifest.json`); in a repository checkout, font files live under
 `artifacts/`.
 
@@ -34,12 +34,13 @@ in its `manifest.json`); in a repository checkout, font files live under
     (or drag the `.ttf` files into Font Book).
   - **Windows:** after extracting the release ZIP, right-click each `.ttf`
     weight you want and choose **Install**.
-  - *Verification scope:* on Linux, v1.0.0 is verified structurally (OpenType
-    tables, widths, and glyph ownership) and with HarfBuzz, FreeType, and
-    Chromium rendering; macOS and Windows native rendering has not been tested
-    in this repository. The recorded Ghostty 1.3.1 (`fontconfig_freetype`) font
+  - *Verification scope:* on Linux, v1.0.1 is verified structurally (OpenType
+    tables, container headers, widths, and glyph ownership) and with HarfBuzz
+    and FreeType (outlines and metrics are unchanged from v1.0.0's Chromium
+    check); macOS and Windows native rendering has not been tested in this
+    repository. The recorded Ghostty 1.3.1 (`fontconfig_freetype`) font
     selection result is historical evidence from August 2026, not a new test of
-    v1.0.0.
+    v1.0.1.
 - **Web (full WOFF2 — use when CJK + combining marks need one face):** serve
   `regular/FluxMonoSC-Regular.woff2` and `medium/FluxMonoSC-Medium.woff2`.
 - **Web (offline sharded CSS):** keep `web/flux-mono-sc.css` together with all
@@ -69,7 +70,7 @@ uv sync --frozen && make build && make verify && make release
 `make verify` runs the independent source, width-policy, ownership, static-face
 (cmap, outlines, metrics, HarfBuzz, FreeType), and Web-shard checks; design
 specs are indexed in
-[`docdoki/spec_abstract.md`](https://github.com/XWIlluDelu/flux-mono/blob/v1.0.0/docdoki/spec_abstract.md).
+[`docdoki/spec_abstract.md`](https://github.com/XWIlluDelu/flux-mono/blob/v1.0.1/docdoki/spec_abstract.md).
 
 ## License
 

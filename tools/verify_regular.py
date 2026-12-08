@@ -23,8 +23,8 @@ WIDTH_POLICY = ROOT / "policies/regular-widths.tsv"
 GEOMETRY_POLICY = ROOT / "policies/geometry.json"
 BASELINE_POLICY = ROOT / "policies/regular-baseline.json"
 SOURCE_REPAIRS = ROOT / "policies/source-repairs.json"
-VERSION = "1.000"
-FONT_REVISION = 1.000
+VERSION = "1.001"
+FONT_REVISION = 1.001
 COPYRIGHT = "Copyright IBM Corp. 2017, 2019. Modifications Copyright 2026 XWIlluDelu."
 LICENSE_DESC = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
 LICENSE_URL = "https://openfontlicense.org/open-font-license-official-text/"
@@ -310,6 +310,8 @@ def verify_face(path: Path, config: FaceConfig) -> Counter[str]:
     mono = TTFont(config.mono_source, lazy=False)
     sans = TTFont(config.sans_source, lazy=False)
     font = TTFont(path, checkChecksums=2, lazy=False)
+    assert font.flavor == {".ttf": None, ".woff2": "woff2"}[path.suffix], (path.name, font.flavor)
+    assert font.sfntVersion == "\x00\x01\x00\x00", (path.name, font.sfntVersion)
     assert font["head"].unitsPerEm == 1000
     assert abs(font["head"].fontRevision - FONT_REVISION) < 1e-4
     assert cmap(font).keys() == policy.keys()
