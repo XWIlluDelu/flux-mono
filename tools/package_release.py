@@ -9,7 +9,8 @@ from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.0"
+VERSION = "1.0.0"
+FONT_VERSION = "1.000"
 PREFIX = f"FluxMonoSC-{VERSION}"
 DIST = ROOT / "dist"
 ARCHIVE = DIST / f"{PREFIX}.zip"
@@ -56,7 +57,7 @@ def main() -> None:
         "schemaVersion": 1,
         "project": "Flux Mono SC",
         "releaseVersion": VERSION,
-        "fontVersion": "0.100",
+        "fontVersion": FONT_VERSION,
         "styles": [
             {"style": "Regular", "weight": 400},
             {"style": "Medium", "weight": 500},

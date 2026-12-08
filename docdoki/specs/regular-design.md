@@ -17,6 +17,13 @@ code font rather than a CSS fallback stack.
 
 - The font uses 1000 units per em. Every mapped glyph resolves to a 0-unit mark,
   600-unit single cell, or 1200-unit double cell under the pinned width policy.
+- Vertical metrics are set explicitly in `policies/regular-baseline.json` rather
+  than inherited from font-merge defaults: `hhea` and `OS/2` Typo both use
+  `1000 / -300 / 0` (`1300`-unit baseline pitch matching box-drawing height and
+  joining rows cleanly without subpixel ascent/descent split gaps) with
+  `OS/2.fsSelection` `USE_TYPO_METRICS` enabled, `usWinAscent = 1140` and
+  `usWinDescent = 350` to prevent clipping of tall accents and CJK, and
+  Mono-derived `sxHeight = 516` / `sCapHeight = 698`.
 - IBM Plex Mono owns every overlapping Unicode mapping and every Mono-only
   mapping. IBM Plex Sans SC supplies only mappings absent from Mono unless an
   explicit policy entry says otherwise.

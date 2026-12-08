@@ -11,6 +11,19 @@
     "doubleCell": 1200,
     "markCell": 0
   },
+  "verticalMetrics": {
+    "hheaAscent": 1000,
+    "hheaDescent": -300,
+    "hheaLineGap": 0,
+    "typoAscender": 1000,
+    "typoDescender": -300,
+    "typoLineGap": 0,
+    "useTypoMetrics": true,
+    "winAscent": 1140,
+    "winDescent": 350,
+    "xHeight": 516,
+    "capHeight": 698
+  },
   "ownership": {
     "overlappingUnicodeMappings": "mono",
     "monoOnlyMappings": "mono",

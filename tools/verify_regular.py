@@ -21,7 +21,13 @@ import uharfbuzz as hb
 ROOT = Path(__file__).resolve().parents[1]
 WIDTH_POLICY = ROOT / "policies/regular-widths.tsv"
 GEOMETRY_POLICY = ROOT / "policies/geometry.json"
+BASELINE_POLICY = ROOT / "policies/regular-baseline.json"
 SOURCE_REPAIRS = ROOT / "policies/source-repairs.json"
+VERSION = "1.000"
+FONT_REVISION = 1.000
+COPYRIGHT = "Copyright IBM Corp. 2017, 2019. Modifications Copyright 2026 XWIlluDelu."
+LICENSE_DESC = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
+LICENSE_URL = "https://openfontlicense.org/open-font-license-official-text/"
 CELL = 600
 DOUBLE_CELL = 1200
 ONE_CELL_INK_MARGIN = 20
@@ -84,6 +90,13 @@ def widths() -> dict[int, int]:
         result[int(fields[0], 16)] = int(fields[1])
     assert len(result) == 29_835
     return result
+
+
+def baseline_policy() -> dict[str, object]:
+    policy = json.loads(BASELINE_POLICY.read_text("utf-8"))
+    assert policy["schemaVersion"] == 1
+    assert policy["family"]["primaryName"] == "Flux Mono SC"
+    return policy
 
 
 def geometry_policy() -> dict[str, object]:
@@ -261,14 +274,17 @@ def matrix_for(
 
 
 def verify_manifest(config: FaceConfig) -> None:
+    baseline = baseline_policy()
     report_path = config.output / "build-report.json"
     report = json.loads(report_path.read_text("utf-8"))
     assert report["family"] == "Flux Mono SC"
     assert report["style"] == config.style
     assert report["weight"] == config.weight
-    assert report["version"] == "0.100"
+    assert report["version"] == VERSION
+    assert report["verticalMetrics"] == baseline["verticalMetrics"]
     assert report["publicMappings"] == 29_835
     assert report["excludedPrivateUseMappings"] == 106
+    assert report["inputs"][str(BASELINE_POLICY.relative_to(ROOT))] == sha256(BASELINE_POLICY)
     assert report["inputs"][str(SOURCE_REPAIRS.relative_to(ROOT))] == sha256(SOURCE_REPAIRS)
     for name, properties in report["outputs"].items():
         path = config.output / name
@@ -287,35 +303,67 @@ def verify_manifest(config: FaceConfig) -> None:
 
 def verify_face(path: Path, config: FaceConfig) -> Counter[str]:
     policy = widths()
+    baseline = baseline_policy()
+    vertical = baseline["verticalMetrics"]
+    assert isinstance(vertical, dict)
     geometry = geometry_policy()
     mono = TTFont(config.mono_source, lazy=False)
     sans = TTFont(config.sans_source, lazy=False)
     font = TTFont(path, checkChecksums=2, lazy=False)
     assert font["head"].unitsPerEm == 1000
+    assert abs(font["head"].fontRevision - FONT_REVISION) < 1e-4
     assert cmap(font).keys() == policy.keys()
     assert not any(private_use(cp) for cp in cmap(font))
     assert len(font.getGlyphOrder()) == 29_775
     assert all(not font["glyf"][name].isComposite() for name in font.getGlyphOrder())
     assert not ({"fpgm", "prep", "cvt ", "gasp"} & set(font.keys()))
 
-    names = {name_id: font["name"].getDebugName(name_id) for name_id in (1, 2, 3, 4, 5, 6, 16, 17)}
+    names = {name_id: font["name"].getDebugName(name_id) for name_id in (0, 1, 2, 3, 4, 5, 6, 13, 14, 16, 17)}
     assert names == {
+        0: COPYRIGHT,
         1: "Flux Mono SC",
         2: config.style,
-        3: f"XWIlluDelu:Flux Mono SC {config.style}:0.100",
+        3: f"XWIlluDelu:Flux Mono SC {config.style}:{VERSION}",
         4: f"Flux Mono SC {config.style}",
-        5: "Version 0.100",
+        5: f"Version {VERSION}",
         6: config.stem,
+        13: LICENSE_DESC,
+        14: LICENSE_URL,
         16: "Flux Mono SC",
         17: config.style,
     }
-    for name_id in (1, 3, 4, 6, 16):
+    for name_id in (1, 2, 3, 4, 5, 6, 16, 17):
         assert "IBM" not in (names[name_id] or "") and "Plex" not in (names[name_id] or "")
     assert font["post"].isFixedPitch == 1
     assert font["OS/2"].usWeightClass == config.weight
     assert font["OS/2"].xAvgCharWidth == CELL
     assert font["OS/2"].panose.bProportion == 9
     assert font["hhea"].advanceWidthMax == DOUBLE_CELL
+
+    hhea = font["hhea"]
+    os2 = font["OS/2"]
+    assert (hhea.ascent, hhea.descent, hhea.lineGap) == (
+        int(vertical["hheaAscent"]),
+        int(vertical["hheaDescent"]),
+        int(vertical["hheaLineGap"]),
+    )
+    assert (os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap) == (
+        int(vertical["typoAscender"]),
+        int(vertical["typoDescender"]),
+        int(vertical["typoLineGap"]),
+    )
+    assert bool(os2.fsSelection & (1 << 7)) is bool(vertical["useTypoMetrics"])
+    assert os2.usWinAscent == int(vertical["winAscent"])
+    assert os2.usWinDescent == int(vertical["winDescent"])
+    assert os2.sxHeight == int(vertical["xHeight"])
+    assert os2.sCapHeight == int(vertical["capHeight"])
+    assert os2.usWinAscent >= font["head"].yMax, (os2.usWinAscent, font["head"].yMax)
+    assert os2.usWinDescent >= -font["head"].yMin, (os2.usWinDescent, font["head"].yMin)
+    hhea_pitch = hhea.ascent - hhea.descent + hhea.lineGap
+    typo_pitch = os2.sTypoAscender - os2.sTypoDescender + os2.sTypoLineGap
+    assert hhea_pitch == typo_pitch == 1300
+    vline_bounds = bounds(font, cmap(font)[0x2502])
+    assert vline_bounds is not None and round(vline_bounds[3] - vline_bounds[1]) == hhea_pitch
 
     output_cmap = cmap(font)
     mono_cmap = cmap(mono)

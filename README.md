@@ -1,75 +1,83 @@
 # Flux Mono SC
 
-Flux Mono SC is a personal Simplified Chinese monospace derivative for code,
-terminal, and tabular text. It combines the Latin and coding forms of IBM Plex
-Mono with Simplified Chinese coverage derived from IBM Plex Sans SC, then gives
-the result one strict grid: 600 units per single cell and 1200 units per double
-cell.
+Simplified Chinese monospace font for code, terminals, and aligned tables
+(**v1.0.0**, OpenType font version `1.000`). **IBM Plex Mono** owns every
+public character it covers (including all 393 shared code points); **IBM Plex
+Sans SC** supplies the rest, with selected compatibility signs (`ḿ`, `℃`, `℅`,
+`℉`, `℡`) and Roman numerals (`Ⅰ`–`Ⅻ`, `ⅰ`–`ⅹ`) built from Mono shapes.
 
-This is a practical downstream font, not an IBM product and not a compatibility
-alias for IBM Plex. The primary family and PostScript names are independent;
-IBM and the Plex designers are acknowledged only as upstream contributors.
+- **Grid:** Exact `0` / `600` / `1200` advances at 1000 UPM (marks / Latin &
+  symbols / CJK & fullwidth) for true 1:2 column alignment.
+- **Line height:** Explicit `hhea` and `OS/2` Typo `1000` / `-300` / `0`
+  (`1300`-unit baseline step with `USE_TYPO_METRICS`), joining vertical box
+  drawing cleanly while `OS/2` `usWinAscent` / `usWinDescent` (`1140` / `350`)
+  keep clipping bounds above tall accents and CJK.
+- **Faces:** Static TrueType-outline **Regular (400)** and **Medium (500)**,
+  29,835 public Unicode mappings each (106 upstream private-use aliases
+  omitted).
 
-## Current state
+## Download & install
 
-Version 0.1.0 provides Regular 400 and Medium 500. Each face contains 29,835
-public Unicode mappings after deliberately excluding 106 upstream private-use
-aliases. Every mapping follows a pinned 0/600/1200-unit mark/single/double-cell
-policy. Ordinary CJK uses a 1200-unit cell and a restrained 1.02 horizontal
-expansion; ambiguous one-cell symbols use explicit category geometry inspired by
-mature CJK monospace practice rather than one catch-all horizontal compression.
+Download release [v1.0.0](https://github.com/XWIlluDelu/flux-mono/releases/tag/v1.0.0):
+[`FluxMonoSC-1.0.0.zip`](https://github.com/XWIlluDelu/flux-mono/releases/download/v1.0.0/FluxMonoSC-1.0.0.zip)
+and [`SHA256SUMS`](https://github.com/XWIlluDelu/flux-mono/releases/download/v1.0.0/SHA256SUMS).
+Paths below are inside the unzipped `FluxMonoSC-1.0.0/` package (also indexed
+in its `manifest.json`); in a repository checkout, font files live under
+`artifacts/`.
 
-The checked artifacts include:
+- **Desktop (TTF):** install `regular/FluxMonoSC-Regular.ttf` and optionally
+  `medium/FluxMonoSC-Medium.ttf`:
+  - **Linux (tested):** copy the `.ttf` weights you want to
+    `~/.local/share/fonts/` (create the directory if needed), then run
+    `fc-cache -f` if necessary.
+  - **macOS:** open each `.ttf` weight you want in **Font Book** and install it
+    (or drag the `.ttf` files into Font Book).
+  - **Windows:** after extracting the release ZIP, right-click each `.ttf`
+    weight you want and choose **Install**.
+  - *Verification scope:* on Linux, v1.0.0 is verified structurally (OpenType
+    tables, widths, and glyph ownership) and with HarfBuzz, FreeType, and
+    Chromium rendering; macOS and Windows native rendering has not been tested
+    in this repository. The recorded Ghostty 1.3.1 (`fontconfig_freetype`) font
+    selection result is historical evidence from August 2026, not a new test of
+    v1.0.0.
+- **Web (full WOFF2 — use when CJK + combining marks need one face):** serve
+  `regular/FluxMonoSC-Regular.woff2` and `medium/FluxMonoSC-Medium.woff2`.
+- **Web (offline sharded CSS):** keep `web/flux-mono-sc.css` together with all
+  112 `web/FluxMonoSC-*.woff2` shards. Shards are intentionally disjoint
+  (`core` holds zero- and one-cell code points including combining marks;
+  `cjk-*` and `wide-extra` hold two-cell code points), so a CJK/fullwidth base
+  plus a combining mark (such as `中` + `U+0301`) may fall back to a system font
+  in browsers. Use the full WOFF2 when CJK + combining-mark clusters must stay
+  in a single Flux Mono SC face.
 
-- desktop TTF and complete WOFF2 files for both weights;
-- 112 Unicode-range Web WOFF2 shards and one offline CSS file;
-- build reports, source/provenance manifests, and SHA-256 sums;
-- independent whole-cmap, source-geometry, shaping, FreeType, Web-partition, and
-  Chromium witnesses.
+## Sources & build
 
-Files under `evidence/phase-1/` remain internal comparison witnesses and are not
-release artifacts.
+Pinned OFL inputs (verified by SHA-256 in [`sources/manifest.json`](sources/manifest.json),
+no npm scripts executed):
 
-Consumers such as Inspire will vendor only tagged release artifacts and their
-manifest. They will not copy this repository's build logic or fetch fonts from a
-runtime CDN.
+- `@ibm/plex-mono@2.5.0` — 1,047 public mappings (all overlaps Mono-owned);
+- `@ibm/plex-sans-sc@1.1.0` — 28,788 remaining public mappings (`U+9752`
+  repaired in Medium from its existing `uni9752` glyph).
 
-## Sources
-
-The first build line is fixed to:
-
-- `@ibm/plex-mono@2.5.0`;
-- `@ibm/plex-sans-sc@1.1.0`.
-
-Exact archive integrity, source revisions, and selected input hashes live in
-[`sources/manifest.json`](sources/manifest.json). Source imports never execute
-the Sans SC package's postinstall script.
-
-MOTO MONO SC supplies prior whole-font verification lessons. Maple Mono CN 7.9
-is a mature comparison for CJK grid and symbol treatment. Neither project is a
-glyph source for Flux Mono SC.
-
-## Build
+To rebuild and audit locally from a
+[repository checkout](https://github.com/XWIlluDelu/flux-mono):
 
 ```sh
-uv sync --frozen
-make build
-make verify
+uv sync --frozen && make build && make verify && make release
 ```
 
-`make build` consumes only the checked, hash-pinned inputs and serialized
-policies. A repeated build is byte-identical. `make verify` runs an independent
-source, width, ownership, face, and Web-delivery audit; verifier modules do not
-import builder conclusions. The design contract is indexed by
-[`docdoki/spec_abstract.md`](docdoki/spec_abstract.md).
+`make verify` runs the independent source, width-policy, ownership, static-face
+(cmap, outlines, metrics, HarfBuzz, FreeType), and Web-shard checks; design
+specs are indexed in
+[`docdoki/spec_abstract.md`](https://github.com/XWIlluDelu/flux-mono/blob/v1.0.0/docdoki/spec_abstract.md).
 
 ## License
 
-Flux Mono SC and this font project are distributed as Font Software under the
-[SIL Open Font License 1.1](LICENSE.txt). The original IBM copyright and Reserved
-Font Name `Plex` declaration are retained. Flux Mono SC does not use `Plex` in
-its primary font names and declares no additional Reserved Font Name.
-
-See [`NOTICE.md`](NOTICE.md) and [`FONTLOG.txt`](FONTLOG.txt) for provenance and
-modification records. This project is not affiliated with, sponsored by, or
-endorsed by IBM.
+Distributed as Font Software under the [SIL Open Font License 1.1](LICENSE.txt).
+IBM's copyright and Reserved Font Name `Plex` declaration are retained; primary
+font names (`Flux Mono SC`, `FluxMonoSC-*`) do not use `Plex`, and no
+additional Reserved Font Name is declared. All static faces and Web shards
+preserve copyright and license metadata (`name` IDs 0, 13, 14). Keep
+[`LICENSE.txt`](LICENSE.txt) and [`NOTICE.md`](NOTICE.md) with redistributed
+copies; see [`FONTLOG.txt`](FONTLOG.txt) for change history. Not affiliated
+with, sponsored by, or endorsed by IBM.

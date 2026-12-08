@@ -24,9 +24,11 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parents[1]
 WIDTH_POLICY = ROOT / "policies/regular-widths.tsv"
 GEOMETRY_POLICY = ROOT / "policies/geometry.json"
+BASELINE_POLICY = ROOT / "policies/regular-baseline.json"
 SOURCE_REPAIRS = ROOT / "policies/source-repairs.json"
 FAMILY = "Flux Mono SC"
-VERSION = "0.100"
+VERSION = "1.000"
+FONT_REVISION = 1.000
 CELL = 600
 DOUBLE_CELL = 1200
 ONE_CELL_INK_MARGIN = 20
@@ -84,6 +86,13 @@ def private_use(codepoint: int) -> bool:
         or 0xF0000 <= codepoint <= 0xFFFFD
         or 0x100000 <= codepoint <= 0x10FFFD
     )
+
+
+def load_baseline_policy() -> dict[str, object]:
+    policy = json.loads(BASELINE_POLICY.read_text("utf-8"))
+    assert policy["schemaVersion"] == 1
+    assert policy["family"]["primaryName"] == FAMILY
+    return policy
 
 
 def load_geometry_policy() -> dict[str, object]:
@@ -384,7 +393,27 @@ def replace_name(font: TTFont, name_id: int, value: str) -> None:
     table.setName(value, name_id, 1, 0, 0)
 
 
-def apply_identity(font: TTFont, config: FaceConfig) -> None:
+def apply_vertical_metrics(font: TTFont, metrics: dict[str, object]) -> None:
+    hhea = font["hhea"]
+    hhea.ascent = int(metrics["hheaAscent"])
+    hhea.descent = int(metrics["hheaDescent"])
+    hhea.lineGap = int(metrics["hheaLineGap"])
+
+    os2 = font["OS/2"]
+    os2.sTypoAscender = int(metrics["typoAscender"])
+    os2.sTypoDescender = int(metrics["typoDescender"])
+    os2.sTypoLineGap = int(metrics["typoLineGap"])
+    if metrics["useTypoMetrics"]:
+        os2.fsSelection |= 1 << 7
+    else:
+        os2.fsSelection &= ~(1 << 7)
+    os2.usWinAscent = int(metrics["winAscent"])
+    os2.usWinDescent = int(metrics["winDescent"])
+    os2.sxHeight = int(metrics["xHeight"])
+    os2.sCapHeight = int(metrics["capHeight"])
+
+
+def apply_identity(font: TTFont, config: FaceConfig, vertical_metrics: dict[str, object]) -> None:
     values = {
         0: "Copyright IBM Corp. 2017, 2019. Modifications Copyright 2026 XWIlluDelu.",
         1: FAMILY,
@@ -404,17 +433,21 @@ def apply_identity(font: TTFont, config: FaceConfig) -> None:
     }
     for name_id, value in values.items():
         replace_name(font, name_id, value)
-    font["head"].fontRevision = 0.100
+    font["head"].fontRevision = FONT_REVISION
     font["post"].isFixedPitch = 1
     font["OS/2"].xAvgCharWidth = CELL
     if font["OS/2"].panose.bFamilyType == 2:
         font["OS/2"].panose.bProportion = 9
     font["OS/2"].achVendID = "NONE"
     font["hhea"].advanceWidthMax = DOUBLE_CELL
+    apply_vertical_metrics(font, vertical_metrics)
 
 
 def build(staging: Path, config: FaceConfig) -> tuple[Path, Path, dict[str, object]]:
     widths = load_width_policy()
+    baseline = load_baseline_policy()
+    vertical_metrics = baseline["verticalMetrics"]
+    assert isinstance(vertical_metrics, dict)
     geometry = load_geometry_policy()
     mono_font = TTFont(config.mono_source, lazy=False)
     mono_cmap = unicode_cmap(mono_font)
@@ -523,7 +556,7 @@ def build(staging: Path, config: FaceConfig) -> tuple[Path, Path, dict[str, obje
         if advance not in allowed
     }
     assert not unexpected, list(unexpected.items())[:8]
-    apply_identity(font, config)
+    apply_identity(font, config, vertical_metrics)
     # Merger creates a fresh head table. Pin its timestamps to the frozen Mono
     # source so rebuilding the same inputs never embeds wall-clock time.
     with TTFont(config.mono_source, lazy=True) as source_metadata:
@@ -548,6 +581,7 @@ def build(staging: Path, config: FaceConfig) -> tuple[Path, Path, dict[str, obje
         "cellUnits": CELL,
         "doubleCellUnits": DOUBLE_CELL,
         "wideOutlineScaleX": WIDE_SCALE,
+        "verticalMetrics": vertical_metrics,
         "publicMappings": len(widths),
         "excludedPrivateUseMappings": mono_removed + sans_removed,
         "decomposedSourceComposites": {
@@ -560,6 +594,7 @@ def build(staging: Path, config: FaceConfig) -> tuple[Path, Path, dict[str, obje
             str(config.sans_source.relative_to(ROOT)): sha256(config.sans_source),
             str(WIDTH_POLICY.relative_to(ROOT)): sha256(WIDTH_POLICY),
             str(GEOMETRY_POLICY.relative_to(ROOT)): sha256(GEOMETRY_POLICY),
+            str(BASELINE_POLICY.relative_to(ROOT)): sha256(BASELINE_POLICY),
             str(SOURCE_REPAIRS.relative_to(ROOT)): sha256(SOURCE_REPAIRS),
         },
         "outputs": {

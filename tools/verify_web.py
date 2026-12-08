@@ -17,9 +17,14 @@ FACES = {
     "Medium": (500, ROOT / "artifacts/medium/FluxMonoSC-Medium.ttf"),
 }
 WIDTH_POLICY = ROOT / "policies/regular-widths.tsv"
+BASELINE_POLICY = ROOT / "policies/regular-baseline.json"
 OUTPUT = ROOT / "artifacts/web"
 MANIFEST = OUTPUT / "manifest.json"
 CSS = OUTPUT / "flux-mono-sc.css"
+VERSION = "1.000"
+COPYRIGHT = "Copyright IBM Corp. 2017, 2019. Modifications Copyright 2026 XWIlluDelu."
+LICENSE_DESC = "This Font Software is licensed under the SIL Open Font License, Version 1.1."
+LICENSE_URL = "https://openfontlicense.org/open-font-license-official-text/"
 
 
 def sha256(path: Path) -> str:
@@ -86,6 +91,8 @@ def css_partition() -> dict[str, tuple[int, list[str]]]:
 
 def main() -> None:
     policy = widths()
+    baseline = json.loads(BASELINE_POLICY.read_text("utf-8"))
+    vertical = baseline["verticalMetrics"]
     manifest = json.loads(MANIFEST.read_text("utf-8"))
     assert manifest["schemaVersion"] == 1
     assert manifest["family"] == "Flux Mono SC"
@@ -93,7 +100,7 @@ def main() -> None:
         {"style": "Regular", "weight": 400},
         {"style": "Medium", "weight": 500},
     ]
-    assert manifest["version"] == "0.100"
+    assert manifest["version"] == VERSION
     assert manifest["publicMappings"] == len(policy) == 29_835
     assert manifest["files"]["css"] == {
         "name": CSS.name,
@@ -142,8 +149,40 @@ def main() -> None:
             assert css[path.name] == (weight, entry["ranges"])
             assert union.isdisjoint(codepoints)
             union.update(codepoints)
-            assert shard["name"].getDebugName(1) == "Flux Mono SC"
-            assert shard["name"].getDebugName(2) == style
+            shard_names = {
+                name_id: shard["name"].getDebugName(name_id)
+                for name_id in (0, 1, 2, 3, 4, 5, 6, 13, 14, 16, 17)
+            }
+            assert shard_names == {
+                0: COPYRIGHT,
+                1: "Flux Mono SC",
+                2: style,
+                3: f"XWIlluDelu:Flux Mono SC {style}:{VERSION}",
+                4: f"Flux Mono SC {style}",
+                5: f"Version {VERSION}",
+                6: f"FluxMonoSC-{style}",
+                13: LICENSE_DESC,
+                14: LICENSE_URL,
+                16: "Flux Mono SC",
+                17: style,
+            }, (path.name, shard_names)
+            for name_id in (1, 2, 3, 4, 5, 6, 16, 17):
+                assert "IBM" not in (shard_names[name_id] or "") and "Plex" not in (shard_names[name_id] or "")
+            assert (shard["hhea"].ascent, shard["hhea"].descent, shard["hhea"].lineGap) == (
+                int(vertical["hheaAscent"]),
+                int(vertical["hheaDescent"]),
+                int(vertical["hheaLineGap"]),
+            ), path.name
+            assert (shard["OS/2"].sTypoAscender, shard["OS/2"].sTypoDescender, shard["OS/2"].sTypoLineGap) == (
+                int(vertical["typoAscender"]),
+                int(vertical["typoDescender"]),
+                int(vertical["typoLineGap"]),
+            ), path.name
+            assert bool(shard["OS/2"].fsSelection & (1 << 7)) is bool(vertical["useTypoMetrics"]), path.name
+            assert shard["OS/2"].usWinAscent == int(vertical["winAscent"]), path.name
+            assert shard["OS/2"].usWinDescent == int(vertical["winDescent"]), path.name
+            assert shard["OS/2"].sxHeight == int(vertical["xHeight"]), path.name
+            assert shard["OS/2"].sCapHeight == int(vertical["capHeight"]), path.name
             for codepoint, glyph_name in shard_cmap.items():
                 full_name = full_cmap[codepoint]
                 assert shard["hmtx"][glyph_name][0] == policy[codepoint] * 600

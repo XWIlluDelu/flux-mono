@@ -1,13 +1,17 @@
 PYTHON := .venv/bin/python
 UV := uv
 
-.PHONY: setup build build-regular build-web verify verify-sources verify-regular verify-web release
+.PHONY: setup build build-regular build-web verify verify-sources verify-policy verify-regular verify-web release
 
 setup:
 	$(UV) sync --frozen
 
 verify-sources:
 	$(PYTHON) tools/check_sources.py
+
+verify-policy:
+	$(PYTHON) tools/verify_width_policy.py
+	$(PYTHON) tools/verify_glyph_ownership.py
 
 build-regular:
 	$(PYTHON) tools/build_regular.py
@@ -23,7 +27,7 @@ verify-regular:
 verify-web:
 	$(PYTHON) tools/verify_web.py
 
-verify: verify-sources verify-regular verify-web
+verify: verify-sources verify-policy verify-regular verify-web
 
 release: build verify
 	$(PYTHON) tools/package_release.py

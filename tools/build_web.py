@@ -23,6 +23,7 @@ WIDTH_POLICY = ROOT / "policies/regular-widths.tsv"
 SHARD_POLICY = ROOT / "policies/web-shards.json"
 OUTPUT = ROOT / "artifacts/web"
 FAMILY = "Flux Mono SC"
+VERSION = "1.000"
 
 
 def sha256(path: Path) -> str:
@@ -115,7 +116,7 @@ def subset_one(task: tuple[str, int, str, str, tuple[int, ...], str]) -> tuple[s
         for tag in ("GDEF", "GPOS", "GSUB"):
             if tag in font:
                 del font[tag]
-    options.name_IDs = [1, 2, 3, 4, 5, 6, 16, 17]
+    options.name_IDs = [0, 1, 2, 3, 4, 5, 6, 13, 14, 16, 17]
     options.name_legacy = False
     options.name_languages = [0x0409]
     options.recalc_timestamp = False
@@ -219,7 +220,7 @@ def main() -> None:
             "schemaVersion": 1,
             "family": FAMILY,
             "styles": [{"style": style, "weight": weight} for style, weight, _ in FACES],
-            "version": "0.100",
+            "version": VERSION,
             "source": {
                 str(WIDTH_POLICY.relative_to(ROOT)): sha256(WIDTH_POLICY),
                 str(SHARD_POLICY.relative_to(ROOT)): sha256(SHARD_POLICY),

@@ -5,6 +5,23 @@ Flux Mono SC is a Modified Version of IBM Plex Mono and IBM Plex Sans SC.
 The original IBM copyright and Reserved Font Name "Plex" declaration remain in
 LICENSE.txt. Flux Mono SC declares no additional Reserved Font Name.
 
+2026-12-08 — version 1.0.0 (font version 1.000)
+-----------------------------------------------
+
+- Promoted Flux Mono SC to stable release v1.0.0 (OpenType version 1.000).
+- Corrected vertical metrics across Regular and Medium in all delivery formats:
+  explicit `hhea` and `OS/2` Typo `1000` / `-300` / `0` (`1300`-unit baseline
+  step with `USE_TYPO_METRICS` enabled, joining multiline box drawing cleanly
+  across common pixel sizes), `usWinAscent` `1140`, `usWinDescent` `350`,
+  `sxHeight` `516`, and `sCapHeight` `698`, removing the inherited 1000-unit
+  Sans SC line gap.
+- Preserved copyright and OFL license metadata (`name` IDs 0, 13, 14) in all
+  112 Unicode-range WOFF2 shards while keeping the disjoint shard partition.
+- Simplified README into one product-first guide usable in both repository
+  checkouts and release archives, with v1.0.0 release links, desktop install
+  paths, accurate repertoire precedence, tested-platform scope, Web usage paths,
+  and the disjoint-shard combining-mark caveat.
+
 2026-08-10 — version 0.1.0
 --------------------------
 
